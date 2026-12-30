@@ -4,13 +4,13 @@
   publish = "dist"
   command = "npm run build"
 
-# 1. Regla de proxy inverso hacia el backend en Cloud Run (mismo origen, status 200)
+# 1. Regla de proxy inverso hacia el backend en Render (mismo origen, status 200)
 [[redirects]]
   from = "/api/*"
-  to = "https://padel-backend-1058303442470.europe-west1.run.app/:splat"
+  to = "https://padel-backend-u9t0.onrender.com/:splat"
   status = 200
   force = true
-  headers = {Host = "padel-backend-1058303442470.europe-west1.run.app", X-Forwarded-Host = "reserva-pistas-de-padel.netlify.app"}
+  headers = {Host = "padel-backend-u9t0.onrender.com", X-Forwarded-Host = "reserva-pistas-de-padel.netlify.app"}
 
 # 2. Regla de fallback para Single Page Application (SPA / React Router)
 [[redirects]]
@@ -26,5 +26,5 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), camera=(), microphone=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://res.cloudinary.com; connect-src 'self' https://padel-backend-1058303442470.europe-west1.run.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://res.cloudinary.com; connect-src 'self' https://padel-backend-u9t0.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
