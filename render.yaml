@@ -13,11 +13,11 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
       - key: DB_URL
-        value: jdbc:mysql://padel-mysql-nextglobal2-5312.e.aivencloud.com:12956/defaultdb?sslMode=REQUIRED
+        value: jdbc:mysql://gateway01.eu-central-1.prod.aws.tidbcloud.com:4000/padel_reservas?createDatabaseIfNotExist=true&sslMode=REQUIRED&enabledTLSProtocols=TLSv1.2,TLSv1.3&serverTimezone=UTC
       - key: DB_USERNAME
-        value: avnadmin
+        value: 3q2Pfpm8datXBDt.root
       - key: SPRING_JPA_HIBERNATE_DDL_AUTO
-        value: validate
+        value: update
       - key: CLOUDINARY_CLOUD_NAME
         value: jsx8w1of
       - key: FRONTEND_ORIGIN
